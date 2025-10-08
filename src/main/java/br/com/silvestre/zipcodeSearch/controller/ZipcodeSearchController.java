@@ -6,6 +6,7 @@ import br.com.silvestre.zipcodeSearch.exception.InvalidZipcodeException;
 import br.com.silvestre.zipcodeSearch.exception.ZipcodeNotFoundException;
 
 import br.com.silvestre.zipcodeSearch.model.ZipcodeSearchResponse;
+import br.com.silvestre.zipcodeSearch.model.entity.ZipcodeSearch;
 import org.springframework.http.ResponseEntity;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -47,7 +48,7 @@ public class ZipcodeSearchController {
     }
 
     @GetMapping("/history")
-    public ResponseEntity<List<ZipcodeSearchRequest>> getSearchHistory() {
+    public ResponseEntity<List<ZipcodeSearch>> getSearchHistory() {
        return ResponseEntity.ok(zipcodeSearchService.getSearchHistory());
     }
 

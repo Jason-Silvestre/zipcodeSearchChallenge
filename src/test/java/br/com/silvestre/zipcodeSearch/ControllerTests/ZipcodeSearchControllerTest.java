@@ -7,6 +7,7 @@ import br.com.silvestre.zipcodeSearch.exception.ZipcodeNotFoundException;
 import br.com.silvestre.zipcodeSearch.controller.ZipcodeSearchController;
 import br.com.silvestre.zipcodeSearch.model.ZipcodeSearchRequest;
 import br.com.silvestre.zipcodeSearch.model.ZipcodeSearchResponse;
+import br.com.silvestre.zipcodeSearch.model.entity.ZipcodeSearch;
 import br.com.silvestre.zipcodeSearch.service.ZipcodeSearchService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -84,14 +85,14 @@ public class ZipcodeSearchControllerTest {
     @Test
     void shouldReturnSearchHistory() {
         // Arrange
-        ZipcodeSearchRequest request1 = new ZipcodeSearchRequest("01001000", "response1");
-        ZipcodeSearchRequest request2 = new ZipcodeSearchRequest("22030001", "response2");
-        List<ZipcodeSearchRequest> history = Arrays.asList(request1, request2);
+        ZipcodeSearch request1 = new ZipcodeSearch("01001000", "response1");
+        ZipcodeSearch request2 = new ZipcodeSearch("22030001", "response2");
+        List<ZipcodeSearch> history = Arrays.asList(request1, request2);
 
         when(zipcodeSearchService.getSearchHistory()).thenReturn(history);
 
         // Act
-        ResponseEntity<List<ZipcodeSearchRequest>> response = zipcodeSearchController.getSearchHistory();
+        ResponseEntity<List<ZipcodeSearch>> response = zipcodeSearchController.getSearchHistory();
 
         // Assert
         assertEquals(HttpStatus.OK, response.getStatusCode());

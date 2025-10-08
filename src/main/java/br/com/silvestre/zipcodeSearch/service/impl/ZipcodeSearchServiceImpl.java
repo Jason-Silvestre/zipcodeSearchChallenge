@@ -5,6 +5,7 @@ import br.com.silvestre.zipcodeSearch.exception.InvalidZipCodeFormatException;
 import br.com.silvestre.zipcodeSearch.exception.InvalidZipcodeException;
 import br.com.silvestre.zipcodeSearch.exception.ZipcodeNotFoundException;
 import br.com.silvestre.zipcodeSearch.model.ZipcodeSearchRequest;
+import br.com.silvestre.zipcodeSearch.model.entity.ZipcodeSearch;
 import br.com.silvestre.zipcodeSearch.repository.ZipcodeSearchRepository;
 import br.com.silvestre.zipcodeSearch.client.ZipcodeSearchClient;
 import br.com.silvestre.zipcodeSearch.model.ZipcodeSearchResponse;
@@ -44,21 +45,21 @@ public class ZipcodeSearchServiceImpl implements ZipcodeSearchService {
         }
 
         //DATABASE LOG
-        ZipcodeSearchRequest requestLog = new ZipcodeSearchRequest(cleanedZipcode, response.toString());
+        ZipcodeSearch requestLog = new ZipcodeSearch(cleanedZipcode, response.toString());
         zipcodeSearchRepository.save(requestLog); // Save the log to the database (persistence)
 
         return response;
     }
 
     @Override
-    public List<ZipcodeSearchRequest> getSearchHistory() {
+    public List<ZipcodeSearch> getSearchHistory() {
         return zipcodeSearchRepository.findAllByOrderByRequestTimeDesc();
     }
 
     @Override
-    public ZipcodeSearchRequest saveSearch(String cep, String responseData) {
+    public ZipcodeSearch saveSearch(String cep, String responseData) {
         // CORREÇÃO: Implemente o método corretamente
-        ZipcodeSearchRequest request = new ZipcodeSearchRequest(cep, responseData);
+        ZipcodeSearch request = new ZipcodeSearch(cep, responseData);
         return zipcodeSearchRepository.save(request);
     }
 
